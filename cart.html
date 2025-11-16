@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Your Cart</h1>
+    <a href="index.html" class="cart">⬅ Back to Shop</a>
+</header>
+
+<section class="cart-container" id="cart-items"></section>
+
+<div class="total">
+    <h2>Total: ₹<span id="total-amount">0</span></h2>
+</div>
+
+<script>
+    // Load cart from localStorage
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const products = [
+        { id: 1, name: "Wireless Headphones", price: 999, img: "images/headphone.png" },
+        { id: 2, name: "Smart Watch", price: 1499, img: "images/watch.png" },
+        { id: 3, name: "Bluetooth Speaker", price: 799, img: "images/speaker.png" }
+    ];
+
+    const cartItems = document.getElementById("cart-items");
+    const totalAmount = document.getElementById("total-amount");
+
+    function loadCart() {
+        cartItems.innerHTML = "";
+        let total = 0;
+
+        cart.forEach(item => {
+            const product = products.find(p => p.id === item.id);
+            const itemTotal = product.price * item.quantity;
+            total += itemTotal;
+
+            cartItems.innerHTML += `
+                <div class="cart-card">
+                    <img src="${product.img}">
+                    <div>
+                        <h3>${product.name}</h3>
+                        <p>Price: ₹${product.price}</p>
+                        <p>Quantity: ${item.quantity}</p>
+                        <p>Subtotal: ₹${itemTotal}</p>
+                        <button onclick="removeItem(${item.id})">Remove</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        totalAmount.textContent = total;
+    }
+
+    function removeItem(id) {
+        cart = cart.filter(item => item.id !== id);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        loadCart();
+    }
+
+    loadCart();
+</script>
+
+</body>
+</html>
