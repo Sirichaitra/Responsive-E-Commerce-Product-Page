@@ -1,25 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Commerce Product Page</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Telecom Store</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <header>
-    <h1>ShopEasy</h1>
-    <a href="cart.html" class="cart">
-        🛒 <span id="cart-count">0</span>
-    </a>
-</header>
+      <h1>📡 Telecom Store</h1>
+      <div class="cart">🛒 Cart: <span id="cartCount">0</span></div>
+    </header>
 
+    <section class="products">
+      <div class="card">
+        <h3>Unlimited Data Plan</h3>
+        <p>₹499 / month</p>
+        <button onclick="addToCart(499)">Add to Cart</button>
+      </div>
 
-    <section class="products" id="product-list">
-        <!-- Products will be added using JS -->
+      <div class="card">
+        <h3>5G SIM Card</h3>
+        <p>₹199</p>
+        <button onclick="addToCart(199)">Add to Cart</button>
+      </div>
+
+      <div class="card">
+        <h3>International Roaming</h3>
+        <p>₹999</p>
+        <button onclick="addToCart(999)">Add to Cart</button>
+      </div>
     </section>
 
+    <footer>
+      <p>Total Amount: ₹<span id="total">0</span></p>
+    </footer>
+
     <script src="script.js"></script>
-</body>
+  </body>
 </html>
